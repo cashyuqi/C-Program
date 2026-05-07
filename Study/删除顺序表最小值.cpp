@@ -4,7 +4,7 @@
 
 void delMin(int *arr,int len){
     if(!len){
-        printf("lt's empty!");
+        printf("It's empty!");
         return;
     }
     int min = *arr, minPos = 0;
@@ -15,14 +15,14 @@ void delMin(int *arr,int len){
         }
     }
     *(arr + minPos) = *(arr + len - 1);
-    *(arr + len - 1) = NULL;
+    *(arr + len - 1) = 0;
 }
 
 int main(){
     int n;
     printf("please input length:n=");
     scanf("%d", &n);
-    int *arr = (int *)malloc(sizeof(n));
+    int *arr = (int *)malloc(sizeof(int) * n);
     printf("please input value:");
     for (int i=0;i<n;i++){
         scanf("%d",arr+i);

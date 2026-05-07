@@ -4,7 +4,8 @@
 
 int findX(int *arr,int len,int x){
     int low = 0, high = len - 1, mid;
-    while(low<=high&&(mid=(low+high)/2)){
+    while(low<=high){
+        mid=(low+high)/2;
         if(x==*(arr+mid))
             break;
         if(x<*(arr+mid)){
@@ -30,12 +31,20 @@ int findX(int *arr,int len,int x){
 }
 
 int main(){
-    int arr[10] = {1, 3, 5, 6, 9, 12, 45, 78};
-    int x, len;
-    printf("input find element:x=");
-    scanf("%d", &x);
-    len = findX(arr, 8, x);
-    for (int i = 0; i < len;i++)
-        printf("%d ", *(arr + i));
+    int arr1[10] = {1, 3, 5, 6, 9, 12, 45, 78};
+    int len1 = findX(arr1, 8, 1);
+    if (len1 != 8 || arr1[0] != 3 || arr1[1] != 1) {
+        printf("test case 1 failed\n");
+        return 1;
+    }
+
+    int arr2[10] = {1, 3, 5, 6, 9, 12, 45, 78};
+    int len2 = findX(arr2, 8, 4);
+    if (len2 != 9 || arr2[2] != 4 || arr2[3] != 5) {
+        printf("test case 2 failed\n");
+        return 1;
+    }
+
+    printf("all tests passed\n");
     return 0;
 }
